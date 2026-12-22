@@ -4,10 +4,10 @@ import certsData from "@/data/certs.json";
 
 export const dynamic = "force-static";
 
-const BASE = "https://mokhairy-v3.pages.dev";
+const BASE = "https://mokhairy.pages.dev";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const statics = ["", "/work/", "/projects/", "/certificates/", "/about/", "/testimonials/", "/contact/"].map((p) => ({
+  const statics = ["", "/work/", "/projects/", "/certificates/", "/about/", "/contact/"].map((p) => ({
     url: `${BASE}${p}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,
