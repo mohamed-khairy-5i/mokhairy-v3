@@ -8,7 +8,8 @@ Arabic-first products & developer tools — shipped, not just designed.
 - **EN / AR** on every page: the language switch flips the same URL to Arabic with full RTL (there are no /ar routes)
 - Dark & light themes
 - Every project and every certificate has its own landing page
-- Counts verified against the live site on 22 December 2026: all 21 `/projects/<slug>/` pages and all 28 `/certificates/<slug>/` pages return 200. `/services/`, `/testimonials/` and `/ar/*` are 404. `sitemap.xml` is stale and still lists `/work/<slug>`, `/certifications/` and `/ar/` routes.
+- Counts verified against the live site on 22 December 2026: all 21 `/projects/<slug>/` pages and all 28 `/certificates/<slug>/` pages return 200, and the live `sitemap.xml` lists exactly those 55 URLs. `/services/`, `/testimonials/` and `/ar/*` return 404.
+- `src/app/sitemap.ts` needs two fixes before the next deploy: its `BASE` is `mokhairy-v3.pages.dev` (the live host is `mokhairy.pages.dev`) and its static list still includes `/testimonials/`, which is 404. Both are prepared in PR #1 (branch `fix/sitemap-routes`) and not merged; the sitemap served today is correct and does not match this file, so the deployed build predates it.
 
 ## Develop locally
 
